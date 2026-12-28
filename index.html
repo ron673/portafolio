@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Portafolio Roner Rocha</title>
-<meta name="claude:search" content="Portafolio profesional de BIM, diseño computacional y desarrollo de plugins para Revit. Abre con una torre paramétrica interactiva sobre fondo amarillo: se cambian las reglas y se marcan en rojo los paneles fuera de tolerancia. Incluye proyectos de geometría compleja, la suite Modiq, trayectoria y contacto.">
+<title>Roner Rocha portfolio</title>
+<meta name="claude:search" content="Professional portfolio covering BIM, computational design and Revit plugin development. It opens with an interactive parametric tower on a yellow ground: change the rules and panels out of tolerance turn red. Includes complex geometry projects, the Modiq suite, experience and contact details.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#151614);--ink:light-dark(#151614,#f3f3ee);--soft:light-dark(#55574f,#b5b7ad);--line:light-dark(#d9dad3,#3a3c36);--y:#ffd21f;--k:#151614;--r:#d92b12}
@@ -24,7 +24,7 @@ a:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(-
 img,video{display:block;width:100%;height:auto;background:#ddd}
 figure{margin:0}figcaption{font-size:14px;color:var(--soft);padding-top:8px}
 .lead{margin-top:16px;font-size:18px;color:var(--soft)}
-/* portada */
+/* hero */
 .hero{background:var(--y);color:var(--k);padding-block:18px 36px}
 nav{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;font-weight:600;font-size:16px}
 nav b{margin-right:auto;font-weight:800}nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
@@ -38,7 +38,7 @@ input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--k)}
 .data div{font-size:14px}.data strong{display:block;font-size:30px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
 .data .bad{color:#a81800}
 .top .nota{font-size:14px;margin-top:12px}
-/* proyectos */
+/* projects */
 .proj{display:grid;gap:clamp(48px,6vw,80px);margin-top:40px}
 .big{display:grid;grid-template-columns:2fr 1fr;gap:16px}.big>:first-child{grid-row:span 2}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}.duo img{height:clamp(200px,29vw,370px);object-fit:cover}
@@ -47,7 +47,7 @@ input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--k)}
 .txt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 40px;margin-top:18px}
 .txt small,.pair small{display:block;font-size:15px;color:var(--soft);margin-top:4px}
 .pair p{margin-top:12px}.pair .two{display:grid;gap:12px}
-/* flujo */
+/* workflow */
 .flow{background:var(--k);color:#f3f3ee}.flow .lead{color:#c9cbc1}
 ol{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 li.s{background:#2a2c27;padding:18px 16px}li.s h3{font-size:19px;margin-bottom:8px}li.s p{font-size:16px;line-height:1.45}
@@ -61,7 +61,7 @@ li.ai{background:var(--y);color:var(--k)}
 .hit h3{margin:10px 0}
 .more{border-top:3px solid var(--ink);margin-top:48px;padding-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 32px}
 .more p{font-size:16px}.more b{display:block}
-/* trayectoria */
+/* experience */
 .job{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.5fr);gap:4px 28px;padding:16px 0;border-top:1px solid var(--line)}
 .job span{color:var(--soft)}
 .jobs{margin-top:32px;border-bottom:1px solid var(--line)}
@@ -77,85 +77,85 @@ footer a{display:inline-block;padding:8px 0;font-weight:700;overflow-wrap:anywhe
 </head>
 <body>
 <header class="band hero"><div class="in">
-<nav><b>Roner Rocha Moreno</b><a href="#proyectos">Proyectos</a><a href="#modiq">Modiq</a><a href="#trayectoria">Trayectoria</a><a href="#contacto">Contacto</a></nav>
+<nav><b>Roner Rocha Moreno</b><a href="#projects">Projects</a><a href="#modiq">Modiq</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
 <div class="top">
 <div>
-<h1>Convierto problemas complejos en reglas, datos y herramientas</h1>
-<p>Trabajo donde se cruzan BIM, programación, diseño paramétrico e IA. Esta torre lo resume: cambia una regla, la geometría responde y el control de calidad señala qué paneles revisar.</p>
+<h1>I turn complex problems into rules, data and tools</h1>
+<p>I work where BIM, programming, parametric design and AI meet. This tower sums it up: change a rule, the geometry responds, and quality control flags the panels to review.</p>
 <div class="ctl">
-<label for="tw">Giro<output id="otw"></output><input id="tw" type="range" min="0" max="180" value="95"></label>
-<label for="wa">Cintura<output id="owa"></output><input id="wa" type="range" min="0" max="45" value="24"></label>
-<label for="ba">Módulos por piso<output id="oba"></output><input id="ba" type="range" min="16" max="64" step="4" value="40"></label>
-<label for="to">Alabeo admitido<output id="oto"></output><input id="to" type="range" min="10" max="300" step="10" value="190"></label>
+<label for="tw">Twist<output id="otw"></output><input id="tw" type="range" min="0" max="180" value="95"></label>
+<label for="wa">Waist<output id="owa"></output><input id="wa" type="range" min="0" max="45" value="24"></label>
+<label for="ba">Panels per floor<output id="oba"></output><input id="ba" type="range" min="16" max="64" step="4" value="40"></label>
+<label for="to">Allowed warp<output id="oto"></output><input id="to" type="range" min="10" max="300" step="10" value="190"></label>
 </div>
-<div class="data" aria-live="polite"><div><strong id="np"></strong>paneles</div><div class="bad"><strong id="nb"></strong>por revisar</div><div><strong id="ar"></strong>m² de planta</div></div>
-<p class="nota">Modelo de ejemplo, calculado en tu navegador. Arrástralo para girarlo.</p>
+<div class="data" aria-live="polite"><div><strong id="np"></strong>panels</div><div class="bad"><strong id="nb"></strong>to review</div><div><strong id="ar"></strong>m² floor area</div></div>
+<p class="nota">Sample model, computed in your browser. Drag to rotate it.</p>
 </div>
-<canvas id="c" role="img" aria-label="Torre paramétrica de 32 pisos con los paneles fuera de tolerancia en rojo"></canvas>
+<canvas id="c" role="img" aria-label="32-storey parametric tower with out-of-tolerance panels in red"></canvas>
 </div></div></header>
 
 <main>
-<section class="band" id="proyectos"><div class="in">
-<h2>Geometría compleja que tenía que construirse</h2>
-<p class="lead">Cuatro proyectos donde la forma, el terreno o la escala pedían programar la solución.</p>
+<section class="band" id="projects"><div class="in">
+<h2>Complex geometry that had to be built</h2>
+<p class="lead">Four projects where form, terrain or scale called for a programmed solution.</p>
 <div class="proj">
 <article>
-<div class="big"><img src="img/belice-tekla.webp" alt="Definición de Grasshopper junto a la celosía curva del puente en Tekla"><img src="img/belice-grasshopper.webp" alt="Estructura curva del puente y sus reglas en Grasshopper"><img src="img/belice-lidar.webp" alt="Modelo del puente sobre la nube de puntos del barranco"></div>
-<div class="txt"><div><h3>Puente Belice II</h3><small>Ciudad de Guatemala, 2023–2024<br>BIM Manager y líder técnico</small></div><p>Puente atirantado de acero de 270 m con 4 km de viaductos. Modelé la geometría curva de dos niveles con Grasshopper y Tekla Live Link. Al integrar LiDAR y GIS aparecieron interferencias con servicios enterrados y edificios ocupados que las revisiones convencionales no habían detectado.</p></div>
+<div class="big"><img src="img/belice-tekla.webp" alt="Grasshopper definition beside the curved bridge truss in Tekla"><img src="img/belice-grasshopper.webp" alt="Curved bridge structure and its rules in Grasshopper"><img src="img/belice-lidar.webp" alt="Bridge model over the point cloud of the ravine"></div>
+<div class="txt"><div><h3>Belice II Bridge</h3><small>Guatemala City, 2023–2024<br>BIM Manager and Technical Lead</small></div><p>A 270 m cable-stayed steel bridge with 4 km of viaducts. I modeled its curved two-level geometry with Grasshopper and Tekla Live Link. Bringing in LiDAR and GIS data revealed clashes with buried services and occupied buildings that conventional reviews had missed.</p></div>
 </article>
 <article class="pair">
-<img src="img/estadio.webp" alt="Modelo federado de las graderías del estadio, coloreado por sistema">
-<div><h3>Estadio Nissan de los Titans</h3><small>Nashville, EE. UU., 2025–2026<br>Consultor BIM sénior, Hexagon Multivista</small><p>Modelado LOD 400 de drywall y estructura ligera sobre geometría curva, con Rhino.Inside.Revit como puente entre lo paramétrico y la producción. Diseñé las revisiones automáticas en Dynamo y Python que validaban parámetros, nombres y datos de todo el modelo.</p></div>
+<img src="img/estadio.webp" alt="Federated model of the stadium stands, colored by system">
+<div><h3>Titans Nissan Stadium</h3><small>Nashville, USA, 2025–2026<br>Senior BIM Consultant, Hexagon Multivista</small><p>LOD 400 drywall and steel framing on curved geometry, with Rhino.Inside.Revit linking parametric work to production. I designed the automated Dynamo and Python checks that validated parameters, names and data across the whole model.</p></div>
 </article>
 <article>
-<div class="duo"><img src="img/ferguson-puntos.webp" alt="Estructura curva sobre la nube de puntos de una ladera"><img src="img/ferguson-rebar.webp" alt="Armado de refuerzo siguiendo la curva del muro"></div>
-<div class="txt"><div><h3>25022 Ferguson Slide</h3><small>California, EE. UU.</small></div><p>Armado LOD 400 sobre una estructura curva encajada en una ladera. Usé Grasshopper para coordinar, eliminar choques y entregar barras listas para fabricar.</p></div>
+<div class="duo"><img src="img/ferguson-puntos.webp" alt="Curved structure over the point cloud of a hillside"><img src="img/ferguson-rebar.webp" alt="Reinforcement following the curve of the wall"></div>
+<div class="txt"><div><h3>25022 Ferguson Slide</h3><small>California, USA</small></div><p>LOD 400 rebar for a curved structure set into a hillside. I used Grasshopper to coordinate, clear clashes and deliver bars ready for fabrication.</p></div>
 </article>
 <article>
-<div class="duo"><img src="img/villazon-grasshopper.webp" style="object-position:left" alt="Celosía paramétrica de cubierta y su definición en Grasshopper"><img src="img/villazon-obra.webp" alt="Vista aérea del hospital en construcción"></div>
-<div class="txt"><div><h3>Hospital de Villazón</h3><small>Bolivia, 2024–2025<br>Jefe de oficina técnica y BIM Manager, CBI</small></div><p>Celosías de cubierta definidas en Grasshopper y llevadas a Revit con Rhino.Inside. Fue uno de los cuatro hospitales que dirigí en paralelo, desde el rediseño hasta la obra.</p></div>
+<div class="duo"><img src="img/villazon-grasshopper.webp" style="object-position:left" alt="Parametric roof truss and its Grasshopper definition"><img src="img/villazon-obra.webp" alt="Aerial view of the hospital under construction"></div>
+<div class="txt"><div><h3>Villazón Hospital</h3><small>Bolivia, 2024–2025<br>Technical Office Manager and BIM Manager, CBI</small></div><p>Roof trusses defined in Grasshopper and brought into Revit with Rhino.Inside. It was one of four hospitals whose technical office I ran in parallel, from redesign to construction.</p></div>
 </article>
 </div></div></section>
 
 <section class="band flow"><div class="in">
-<h2>SmartPDF: la IA solo entra cuando algo es ambiguo</h2>
-<p class="lead">Empezó como una forma de llevar planos PDF a Revit con su escala y posición. Hoy la desarrollo para modelar edificios de concreto a partir de sus planos.</p>
+<h2>SmartPDF: AI steps in only when something is ambiguous</h2>
+<p class="lead">It began as a way to bring PDF drawings into Revit at the right scale and position. I am now developing it to model concrete buildings from their drawings.</p>
 <ol>
-<li class="s"><h3>Leer</h3><p>Un lector propio en C# extrae líneas y textos del PDF vectorial.</p></li>
-<li class="s"><h3>Ordenar</h3><p>Reglas guardadas clasifican por color, grosor, capa y geometría.</p></li>
-<li class="s"><h3>Relacionar</h3><p>Asocia marcas, secciones, ejes, niveles y escala con cada elemento.</p></li>
-<li class="s ai"><h3>Consultar a la IA</h3><p>Solo los casos dudosos llegan a Claude, por un servidor MCP propio.</p></li>
-<li class="s"><h3>Confirmar</h3><p>Una persona revisa cada propuesta antes de crear nada en Revit.</p></li>
+<li class="s"><h3>Read</h3><p>A custom C# reader extracts lines and text from the vector PDF.</p></li>
+<li class="s"><h3>Sort</h3><p>Saved rules classify by color, line weight, layer and geometry.</p></li>
+<li class="s"><h3>Relate</h3><p>Marks, sections, grids, levels and scale are matched to each element.</p></li>
+<li class="s ai"><h3>Ask the AI</h3><p>Only the doubtful cases reach Claude, through a custom MCP server.</p></li>
+<li class="s"><h3>Confirm</h3><p>A person reviews every proposal before anything is created in Revit.</p></li>
 </ol></div></section>
 
 <section class="band" id="modiq"><div class="in">
-<h2>Modiq, mi suite de plugins para Revit</h2>
-<p class="lead">C#, WPF y la API de Revit, con un mismo código para varias versiones y pruebas automáticas. Cada herramienta nació de una tarea que me tocó resolver. La suite sigue en desarrollo activo.</p>
-<div class="hit"><div><strong>895</strong><h3>muros armados en unos 5 minutos</h3><p>Wall Framing genera montantes, canales, dinteles, encuentros y bloqueos con las reglas de cada tipo de muro. El editor muestra alzado, sección y planta al instante.</p></div><img src="img/wallframing.webp" alt="Editor de Wall Framing con alzado, sección y planta en vivo"></div>
+<h2>Modiq, my suite of Revit plugins</h2>
+<p class="lead">C#, WPF and the Revit API, with one codebase for several versions and automated tests. Each tool grew out of a task I had to solve. The suite is in active development.</p>
+<div class="hit"><div><strong>895</strong><h3>walls framed in about 5 minutes</h3><p>Wall Framing generates studs, tracks, headers, connections and blocking from the rules of each wall type. The editor shows elevation, section and plan live.</p></div><img src="img/wallframing.webp" alt="Wall Framing editor with live elevation, section and plan"></div>
 <div class="tools">
-<article><img src="img/sitetools.webp" alt="Ventana de Site Tools con perfil, sección y volúmenes"><h3>Site Tools</h3><p>Terreno entre Civil 3D y Revit: plataformas, caminos, excavaciones y volúmenes de corte y relleno.</p></article>
-<article><img src="img/joins.webp" alt="Matriz de prioridades de unión entre categorías"><h3>Joins</h3><p>Revisa y corrige en lote qué elemento corta a cuál, con una matriz de prioridades editable.</p></article>
-<article><img src="img/openings.webp" alt="Editor de la modulación de una ventana"><h3>Openings</h3><p>Lee tablas de puertas y ventanas de un PDF o Excel y genera las familias desde cero.</p></article>
+<article><img src="img/sitetools.webp" alt="Site Tools window with profile, section and volumes"><h3>Site Tools</h3><p>Terrain between Civil 3D and Revit: pads, paths, excavations, and cut and fill volumes.</p></article>
+<article><img src="img/joins.webp" alt="Join priority matrix between categories"><h3>Joins</h3><p>Checks and fixes in batch which element cuts which, using an editable priority matrix.</p></article>
+<article><img src="img/openings.webp" alt="Window layout editor"><h3>Openings</h3><p>Reads door and window schedules from a PDF or Excel file and builds the families from scratch.</p></article>
 <article><div class="more" style="margin-top:0;grid-template-columns:minmax(0,1fr)">
-<p><b>Smart Documentation</b>Etiquetas, cotas, vistas y planos según configuraciones guardadas.</p>
-<p><b>Smart Types</b>Nombra, encuentra y crea tipos con una nomenclatura única.</p>
-<p><b>Clash Openings</b>Detecta interferencias, también con vínculos, y abre los huecos.</p>
-<p><b>Beam Rebar</b>Armado de vigas según ACI 318-19 sobre un lienzo a escala.</p>
-<p><b>BIM Organizer</b>Clasifica y renombra vistas, planos y tablas.</p></div></article>
+<p><b>Smart Documentation</b>Tags, dimensions, views and sheets from saved configurations.</p>
+<p><b>Smart Types</b>Names, finds and creates types under one naming standard.</p>
+<p><b>Clash Openings</b>Detects clashes, linked models included, and cuts the openings.</p>
+<p><b>Beam Rebar</b>Beam reinforcement to ACI 318-19 on a scaled canvas.</p>
+<p><b>BIM Organizer</b>Classifies and renames views, sheets and schedules.</p></div></article>
 </div></div></section>
 
-<section class="band" id="trayectoria" style="padding-top:0"><div class="in">
-<h2>De la obra al código</h2>
+<section class="band" id="experience" style="padding-top:0"><div class="in">
+<h2>From the job site to code</h2>
 <div class="jobs" id="jobs"></div>
 <div class="edu">
-<div><h3>Formación</h3><p>Diseño computacional y paramétrico, Controlmad Advanced Design Center, Madrid (2026, 234 horas).</p><p>Ingeniería civil, Universidad Católica Boliviana. Maestría en ingeniería estructural, en curso.</p></div>
-<div><h3>Herramientas</h3><p>C#, Python, API de Revit, WPF, MCP.</p><p>Grasshopper, Rhino.Inside.Revit, Dynamo, Tekla Live Link.</p><p>Revit, Tekla, Civil 3D, Navisworks, Revizto, Dalux, Autodesk Construction Cloud.</p></div>
-<div><h3>Idiomas</h3><p>Español nativo, inglés C1 y alemán B2.</p></div>
+<div><h3>Education</h3><p>Computational and Parametric Design, Controlmad Advanced Design Center, Madrid (2026, 234 hours).</p><p>BSc in Civil Engineering, Universidad Católica Boliviana. MSc in Structural Engineering, in progress.</p></div>
+<div><h3>Tools</h3><p>C#, Python, Revit API, WPF, MCP.</p><p>Grasshopper, Rhino.Inside.Revit, Dynamo, Tekla Live Link.</p><p>Revit, Tekla, Civil 3D, Navisworks, Revizto, Dalux, Autodesk Construction Cloud.</p></div>
+<div><h3>Languages</h3><p>Native Spanish, C1 English and B2 German.</p></div>
 </div></div></section>
 </main>
 
-<footer class="band" id="contacto"><div class="in">
-<h2>¿Un proyecto que desafía las herramientas de siempre? Me interesa.</h2>
+<footer class="band" id="contact"><div class="in">
+<h2>A project that challenges the usual tools? I am interested.</h2>
 <div class="ln"><a href="mailto:roner673@gmail.com">roner673@gmail.com</a><a href="https://www.linkedin.com/in/roner-rocha-moreno/">linkedin.com/in/roner-rocha-moreno</a><a href="https://github.com/ron673">github.com/ron673</a></div>
 </div></footer>
 
@@ -163,18 +163,18 @@ footer a{display:inline-block;padding:8px 0;font-weight:700;overflow-wrap:anywhe
 {
 const $=i=>document.getElementById(i);
 $('jobs').innerHTML=[
-['2026 – hoy','Ingeniero VDC, Meier Concrete','Modelo de construcción del concreto de un edificio residencial de 121 unidades en San Diego: coordinación, zonas de vaciado, 4D y cantidades.'],
-['2025 – 2026','Consultor BIM sénior, Hexagon Multivista','Estadio, hospitales e infraestructura en EE. UU. y Canadá: modelado LOD 400, automatización y control de calidad.'],
-['2024 – 2025','Jefe de oficina técnica y BIM Manager, CBI','Cuatro hospitales simultáneos en Bolivia, con equipos de arquitectura, estructura e instalaciones.'],
-['2023 – 2024','BIM Manager y líder técnico, Grupo Muratori','Puente Belice II, Guatemala: diseño computacional, nube de puntos y entorno común de datos.'],
-['2022 – 2024','Coordinador BIM, CBI','Centro de Medicina Nuclear de El Alto: BIM en obra, realidad aumentada y secuencia 4D.'],
-['2022','Especialista BIM, Digital Network','Green Tower, torre de 32 pisos en Santa Cruz: primeras automatizaciones con Dynamo.']
+['2026 – now','VDC Engineer, Meier Concrete','Concrete construction model for a 121-unit residential building in San Diego: coordination, pour zones, 4D and quantities.'],
+['2025 – 2026','Senior BIM Consultant, Hexagon Multivista','Stadium, healthcare and infrastructure projects in the USA and Canada: LOD 400 modeling, automation and quality control.'],
+['2024 – 2025','Technical Office Manager and BIM Manager, CBI','Four simultaneous hospitals in Bolivia, with architecture, structure and MEP teams.'],
+['2023 – 2024','BIM Manager and Technical Lead, Grupo Muratori','Belice II Bridge, Guatemala: computational design, point clouds and a common data environment.'],
+['2022 – 2024','BIM Coordinator, CBI','El Alto Nuclear Medicine Center: on-site BIM, augmented reality and 4D sequencing.'],
+['2022','BIM Specialist, Digital Network','Green Tower, a 32-storey tower in Santa Cruz: first automations with Dynamo.']
 ].map(j=>`<div class="job"><span>${j[0]}</span><b>${j[1]}</b><p>${j[2]}</p></div>`).join('');
 
 const cv=$('c'),x=cv.getContext('2d'),N=32,H=3.6,R=19;
 let rot=.5,quads=[];
-const f=n=>n.toLocaleString('es');
-// planta: superelipse; radio con cintura; giro repartido por piso
+const f=n=>n.toLocaleString('en-US');
+// plan: superellipse; waisted radius; twist eased along the height
 function pt(i,k,M,tw,wa){
   const t=i/N,a=k/M*2*Math.PI,c=Math.cos(a),s=Math.sin(a);
   const r=R*(1-wa*Math.sin(Math.PI*Math.min(1,t*1.12)))/((Math.abs(c)**3.4+Math.abs(s)**3.4)**(1/3.4)),g=a+tw*t*t*(3-2*t);
@@ -183,7 +183,7 @@ function pt(i,k,M,tw,wa){
 const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 function build(){
   const tw=+$('tw').value,wa=+$('wa').value,M=+$('ba').value,to=+$('to').value;
-  $('otw').textContent=tw+'°';$('owa').textContent=wa+' %';$('oba').textContent=M;$('oto').textContent=to+' mm';
+  $('otw').textContent=tw+'°';$('owa').textContent=wa+'%';$('oba').textContent=M;$('oto').textContent=to+' mm';
   const P=[];for(let i=0;i<=N;i++){P.push([]);for(let k=0;k<M;k++)P[i].push(pt(i,k,M,tw*Math.PI/180,wa/100))}
   quads=[];let bad=0,area=0;
   for(let i=0;i<N;i++){let A=0;for(let k=0;k<M;k++){
@@ -201,7 +201,7 @@ function draw(){
   x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,h);
   const e=.3,ce=Math.cos(e),se=Math.sin(e),cr=Math.cos(rot),sr=Math.sin(rot),z=Math.min(h*.9/(N*H*ce+2*R*se*1.3),W/(R*3));
   const T=p=>{const X=p[0]*cr-p[1]*sr,Y=p[0]*sr+p[1]*cr;return[W/2+X*z,h*.93-R*se*z*1.1-(p[2]*ce-Y*-se)*z,Y]};
-  // sombra en el suelo
+  // ground shadow
   x.fillStyle='rgba(21,22,20,.16)';x.beginPath();x.ellipse(W/2+R*z*.5,h*.93-R*se*z*1.1,R*z*1.55,R*z*.42,0,0,7);x.fill();
   const v=quads.map(o=>{const s=o.q.map(T);return{s,o,D:s[0][2]+s[2][2],ny:o.n[0]*sr+o.n[1]*cr,nx:o.n[0]*cr-o.n[1]*sr}}).filter(o=>o.ny<0).sort((a,b)=>b.D-a.D);
   x.lineJoin='round';x.lineWidth=.7;
